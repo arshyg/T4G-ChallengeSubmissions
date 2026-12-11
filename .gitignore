@@ -16,3 +16,8 @@ results/
 .DS_Store
 .vscode/
 .idea/
+
+# Weeks 2 & 3 local runs
+agent_workflows/.gemini_cache/
+predictions_w2.json
+predictions_w3.json

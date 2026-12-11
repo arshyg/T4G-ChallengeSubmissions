@@ -176,6 +176,10 @@ def validate_challenge_4(team_dir):
 
 def validate(team_dir):
     """Returns (ok, message)."""
+    _challenge = os.path.basename(os.path.dirname(os.path.normpath(team_dir)))
+    if _challenge in ("challenge_w2", "challenge_w3"):  # Week 2 / Week 3 agent workflows
+        from agent_workflows.validate import validate_week
+        return validate_week(team_dir, _challenge)
     if not os.path.isdir(team_dir):
         return False, f"{team_dir} is not a folder"
     if os.path.basename(os.path.dirname(os.path.normpath(team_dir))) == "challenge_3":

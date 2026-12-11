@@ -1,0 +1,492 @@
+[
+  {
+    "id": "t4g_001",
+    "type": "bridge",
+    "question": "Which institution developed the open-source dataset used to evaluate the model proposed by the authors of 'Constitutional AI'?",
+    "gold_answer": "Anthropic",
+    "gold_supporting_facts": [
+      [
+        "Constitutional AI: Harmlessness from AI Feedback",
+        1
+      ],
+      [
+        "Red Teaming Language Models with Language Models",
+        0
+      ]
+    ],
+    "documents": [
+      {
+        "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+        "sentences": [
+          "Chain-of-thought prompting explores generating step-by-step reasoning sequences in large models.",
+          "Developed at Google Research, the technique was evaluated on arithmetic and symbolic reasoning benchmarks.",
+          "Performance scales dramatically as model size surpasses 100 billion parameters."
+        ]
+      },
+      {
+        "title": "Constitutional Law and Algorithmic Governance",
+        "sentences": [
+          "Legal scholars from Harvard Law School examine how constitutional principles apply to private platform moderation.",
+          "The study analyzes administrative governance frameworks rather than technical model alignment.",
+          "Empirical case studies include court decisions regarding digital speech."
+        ]
+      },
+      {
+        "title": "Llama 2: Open Foundation and Fine-Tuned Chat Models",
+        "sentences": [
+          "Llama 2 is a family of pretrained and fine-tuned generative text models released by Meta AI.",
+          "Safety evaluations were conducted using internal red-teaming prompts developed at Meta.",
+          "The study details helpfulness and safety alignment methodologies."
+        ]
+      },
+      {
+        "title": "Sparks of Artificial General Intelligence",
+        "sentences": [
+          "This paper evaluates GPT-4 across a wide range of human capabilities.",
+          "The researchers at Microsoft Research used psychological and standardized academic tests.",
+          "The analysis focused on general problem solving and abstract representation."
+        ]
+      },
+      {
+        "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+        "sentences": [
+          "DPO introduces an implicit reward formulation developed by researchers at Stanford University.",
+          "It eliminates the need for fitting an explicit reward model during reinforcement learning.",
+          "The benchmark evaluations rely on paired preference datasets from Anthropic and UltraFeedback."
+        ]
+      },
+      {
+        "title": "Constitutional AI: Harmlessness from AI Feedback",
+        "sentences": [
+          "As AI systems become more capable, guiding their behavior without extensive human feedback becomes critical.",
+          "We evaluate our harmlessness models using the red teaming dataset published in 'Red Teaming Language Models with Language Models'.",
+          "The constitutional approach relies on self-critique and revision against principles."
+        ]
+      },
+      {
+        "title": "Scaling Laws for Neural Language Models",
+        "sentences": [
+          "This study investigates empirical scaling laws for language model performance across parameters and compute.",
+          "The research was conducted at OpenAI using web-scraped token corpuses.",
+          "Performance follows a power law relationship with model capacity."
+        ]
+      },
+      {
+        "title": "Red Teaming Language Models with Language Models",
+        "sentences": [
+          "This benchmark dataset was developed and released by researchers at Anthropic in 2022 to probe model vulnerabilities.",
+          "It contains over 38,000 adversarial human and automated probes across various safety categories.",
+          "The dataset serves as an empirical foundation for evaluating reinforcement learning from AI feedback."
+        ]
+      },
+      {
+        "title": "Training Language Models to Follow Instructions with Human Feedback",
+        "sentences": [
+          "InstructGPT aligns models using human feedback collected from labeler demonstrations.",
+          "The prompt dataset was gathered from real user prompts submitted to the OpenAI API.",
+          "Labelers ranked model outputs according to helpfulness and honesty."
+        ]
+      },
+      {
+        "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
+        "sentences": [
+          "DeepSeek-R1 utilizes large-scale reinforcement learning to develop reasoning capabilities without supervised fine-tuning.",
+          "The evaluation dataset was constructed by DeepSeek AI using automated synthetic reasoning tasks.",
+          "This architecture focuses strictly on mathematical and algorithmic benchmarks."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "t4g_002",
+    "type": "comparison",
+    "question": "Between the Direct Preference Optimization (DPO) paper and the Proximal Policy Optimization (PPO) paper, which approach does not require training an explicit separate reward model?",
+    "gold_answer": "Direct Preference Optimization",
+    "gold_supporting_facts": [
+      [
+        "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+        1
+      ],
+      [
+        "Proximal Policy Optimization Algorithms",
+        1
+      ]
+    ],
+    "documents": [
+      {
+        "title": "Self-Rewarding Language Models",
+        "sentences": [
+          "In this work, the language model acts as its own judge and reward model via LLM-as-a-Judge prompting.",
+          "The model iteratively trains on its own self-generated and self-scored outputs.",
+          "This allows continuous self-improvement without human intervention."
+        ]
+      },
+      {
+        "title": "Kahneman-Tversky Optimization (KTO)",
+        "sentences": [
+          "KTO maximizes utility based on prospect theory using binary feedback rather than paired preferences.",
+          "It also avoids training a reward model by directly calculating per-example loss.",
+          "The authors demonstrate strong alignment parity with DPO on standard chat benchmarks."
+        ]
+      },
+      {
+        "title": "RLAIF: Scaling Reinforcement Learning from Human Feedback with AI Feedback",
+        "sentences": [
+          "RLAIF uses an off-the-shelf LLM to generate preferences in place of human annotators.",
+          "A separate reward model is trained on the AI-generated preference data before running standard RL.",
+          "The study was conducted by researchers at Google to measure labeler parity."
+        ]
+      },
+      {
+        "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+        "sentences": [
+          "Reinforcement learning from human feedback has emerged as the standard approach for aligning large language models.",
+          "Direct Preference Optimization (DPO) optimizes the policy directly from preference data without requiring an explicit separate reward model.",
+          "This mathematical transformation makes alignment training significantly more stable and computationally lightweight."
+        ]
+      },
+      {
+        "title": "Proximal Policy Optimization Algorithms",
+        "sentences": [
+          "PPO proposes a novel objective function for policy gradient methods that prevents disruptive large policy updates.",
+          "When applied to language model alignment, PPO explicitly requires training a separate reward model to score candidate generations.",
+          "The policy and value networks are optimized in an alternating iterative loop."
+        ]
+      },
+      {
+        "title": "Actor-Critic Algorithms in Continuous Control",
+        "sentences": [
+          "Actor-critic methods separate the policy representation from the value function baseline.",
+          "The critic evaluates actions while the actor updates its behavior in the direction of improvement.",
+          "Common variants include A3C and TRPO."
+        ]
+      },
+      {
+        "title": "Deep Q-Learning from Demonstrations",
+        "sentences": [
+          "DQfD accelerates reinforcement learning in sparse reward environments by pretraining on human demonstrations.",
+          "The agent minimizes a combination of temporal difference loss and large margin supervised loss.",
+          "It was evaluated on Atari 2600 video games."
+        ]
+      },
+      {
+        "title": "Constitutional AI: Self-Correction through Principles",
+        "sentences": [
+          "Constitutional AI replaces human feedback with critique and revision rounds guided by rules.",
+          "In its first phase, supervised learning is applied to revised outputs.",
+          "In the second phase, a preference model is trained on AI comparisons."
+        ]
+      },
+      {
+        "title": "ORPO: Monolithic Preference Optimization without Reference Model",
+        "sentences": [
+          "ORPO combines supervised fine-tuning and preference alignment into a single loss function.",
+          "It penalizes disfavored tokens by measuring odds ratios directly during training.",
+          "The authors demonstrate that reference models can be eliminated entirely."
+        ]
+      },
+      {
+        "title": "Identity Preference Optimization",
+        "sentences": [
+          "IPO addresses overfitting issues in direct alignment by adding a regularization term.",
+          "It builds upon the direct loss formulation without an auxiliary neural network.",
+          "The method was evaluated on synthetic preference benchmarks."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "t4g_003",
+    "type": "bridge",
+    "question": "What is the primary evaluation metric used in the research paper authored by the lead creator of the ReAct prompting framework?",
+    "gold_answer": "success rate on AlfWorld and WebShop",
+    "gold_supporting_facts": [
+      [
+        "ReAct: Synergizing Reasoning and Acting in Language Models",
+        0
+      ],
+      [
+        "WebShop: Towards Scalable Real-World Web Interaction with Grounded Language Agents",
+        1
+      ]
+    ],
+    "documents": [
+      {
+        "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+        "sentences": [
+          "ReAct was authored by Shunyu Yao and colleagues at Princeton University and Google Research.",
+          "The framework interleaves thought generation with action execution to solve multi-step reasoning problems.",
+          "The paper benchmarks interactive decision making on benchmarks like HotpotQA, AlfWorld, and WebShop."
+        ]
+      },
+      {
+        "title": "Voyager: An Open-Ended Embodied Agent with Large Language Models",
+        "sentences": [
+          "Voyager is an LLM-powered embodied lifelong learning agent in Minecraft.",
+          "The metric of interest is tech tree unlock progression and unique item discovery rate.",
+          "The agent uses an iterative prompt mechanism to synthesize executable skill code."
+        ]
+      },
+      {
+        "title": "Tree of Thoughts: Deliberate Problem Solving with Large Language Models",
+        "sentences": [
+          "Tree of Thoughts extends language model reasoning by exploring tree-structured decision spaces.",
+          "Authored by researchers from Princeton University and Google DeepMind, it enables backtracking and self-evaluation.",
+          "The benchmark metrics focus on Game of 24 and Creative Writing scores."
+        ]
+      },
+      {
+        "title": "Language Models as Zero-Shot Planners: Extracting Actionable Knowledge for Embodied Agents",
+        "sentences": [
+          "This paper explores translating high-level natural language instructions into actionable robot commands.",
+          "The metrics evaluate plan executability and semantic goal satisfaction.",
+          "Experiments run in the VirtualHome household environment."
+        ]
+      },
+      {
+        "title": "AutoGPT and the Rise of Autonomous Agentic Loops",
+        "sentences": [
+          "AutoGPT popularized autonomous goal-directed prompting loops using local file systems.",
+          "Community evaluations focus on task completion rate without infinite looping.",
+          "Common limitations include plan drift and token consumption spikes."
+        ]
+      },
+      {
+        "title": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+        "sentences": [
+          "Reflexion equips language agents with verbal memory and self-reflection loops.",
+          "It was co-authored by researchers at Northeastern and MIT.",
+          "The authors measure performance improvements on LeetCode algorithmic problems and HumanEval."
+        ]
+      },
+      {
+        "title": "Generative Agents: Interactive Simulacra of Human Behavior",
+        "sentences": [
+          "This paper introduces computational software agents that simulate believable human social behavior.",
+          "The evaluation uses human qualitative interviews and emergent coordination ratings in Smallville.",
+          "Agents reflect on memories and plan daily routines."
+        ]
+      },
+      {
+        "title": "WebShop: Towards Scalable Real-World Web Interaction with Grounded Language Agents",
+        "sentences": [
+          "WebShop was developed by Shunyu Yao and his collaborators at Princeton University as a simulated e-commerce environment.",
+          "The primary evaluation metric used to assess agent decision making is success rate on AlfWorld and WebShop interactive goal completion.",
+          "Agents must search, navigate, select product attributes, and complete checkout."
+        ]
+      },
+      {
+        "title": "Mind2Web: Towards a Generalist Agent for the Web",
+        "sentences": [
+          "Mind2Web introduces a dataset for developing generalist web agents across 137 websites.",
+          "The evaluation uses element selection accuracy and action prediction F1 score.",
+          "The dataset covers complex DOM manipulation and multi-page flows."
+        ]
+      },
+      {
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "sentences": [
+          "Toolformer learns in a self-supervised manner which tools to call, when to call them, and what arguments to pass.",
+          "Developed by Meta AI researchers, it introduces inline API call syntax.",
+          "Evaluation centers on perplexity and zero-shot question answering accuracy."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "t4g_004",
+    "type": "bridge",
+    "question": "What core alignment challenge is discussed in the foundational paper that introduced RLHF to summarize books?",
+    "gold_answer": "evaluating outputs that are too long or complex for humans to easily judge",
+    "gold_supporting_facts": [
+      [
+        "Recursively Summarizing Books with Human Feedback",
+        0
+      ],
+      [
+        "Measuring and Mitigating Alignment Taxes in Long-Form Summarization",
+        1
+      ]
+    ],
+    "documents": [
+      {
+        "title": "Superalignment: Weak-to-Strong Generalization",
+        "sentences": [
+          "Weak-to-strong generalization studies how weak supervisors can guide superhuman models.",
+          "Experiments use small language models to label datasets for larger models.",
+          "The findings show strong models generalize beyond the supervisor's capabilities."
+        ]
+      },
+      {
+        "title": "Longformer: The Long-Document Transformer",
+        "sentences": [
+          "Longformer replaces full self-attention with a local windowed attention mechanism.",
+          "This enables processing documents containing thousands of tokens without quadratic memory scaling.",
+          "It was evaluated on question answering across full research papers."
+        ]
+      },
+      {
+        "title": "BookCorpus: Aligning Books and Movies for Story Understanding",
+        "sentences": [
+          "BookCorpus contains thousands of unpublished novels used to pretrain early transformer models.",
+          "The dataset was collected by scraping Smashwords.",
+          "It provided narrative continuity for sentence representation learning."
+        ]
+      },
+      {
+        "title": "PEGASUS: Pre-training with Extracted Gap-sentences for Abstractive Summarization",
+        "sentences": [
+          "PEGASUS introduces the gap-sentences generation objective tailored specifically for summarization.",
+          "Important sentences are removed from documents and generated from remaining context.",
+          "It requires very few fine-tuning examples to reach competitive ROUGE scores."
+        ]
+      },
+      {
+        "title": "Measuring and Mitigating Alignment Taxes in Long-Form Summarization",
+        "sentences": [
+          "Long-form document alignment requires novel verification protocols.",
+          "As highlighted in recursive summarization studies, evaluating outputs that are too long or complex for humans to easily judge creates evaluation bottlenecks.",
+          "The authors propose peer-agent verification to assist human labelers."
+        ]
+      },
+      {
+        "title": "Scalable Oversight: AI-Assisted Human Feedback",
+        "sentences": [
+          "Scalable oversight aims to supervise models on tasks where humans require assistance to evaluate truth.",
+          "Methods include debate, market mechanisms, and recursive decomposition.",
+          "The framework anticipates future superhuman AI behavior."
+        ]
+      },
+      {
+        "title": "BART: Denoising Sequence-to-Sequence Pre-training",
+        "sentences": [
+          "BART trains a sequence-to-sequence model by corrupting text with arbitrary noise functions.",
+          "It achieves state-of-the-art results on abstractive summarization benchmarks.",
+          "The architecture matches standard BERT and GPT transformer designs."
+        ]
+      },
+      {
+        "title": "Summarization with Pointer-Generator Networks",
+        "sentences": [
+          "Pointer-generator networks allow copying words from the source text to handle out-of-vocabulary entities.",
+          "Coverage mechanisms were introduced to eliminate repetitive sequence generation.",
+          "The model was evaluated using ROUGE scores on CNN/DailyMail news articles."
+        ]
+      },
+      {
+        "title": "Abstractive Text Summarization using Sequence-to-Sequence RNNs",
+        "sentences": [
+          "Early neural abstractive summarization applied bidirectional RNNs with attention.",
+          "The authors demonstrated fluency improvements over rule-based extractive baselines.",
+          "Evaluation was conducted on gigaword sentence compression tasks."
+        ]
+      },
+      {
+        "title": "Recursively Summarizing Books with Human Feedback",
+        "sentences": [
+          "In this work from OpenAI, researchers scale human feedback to tasks that are difficult for humans to evaluate directly.",
+          "The paper addresses the core alignment challenge of evaluating outputs that are too long or complex for humans to easily judge.",
+          "By decomposing the book into sections and summarizing recursively, the system produces comprehensive book summaries."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "t4g_005",
+    "type": "comparison",
+    "question": "Which framework, AutoGen or LangGraph, represents multi-agent conversations primarily as a stateful graph of nodes and edges rather than conversational group chats?",
+    "gold_answer": "LangGraph",
+    "gold_supporting_facts": [
+      [
+        "LangGraph: Building Stateful Multi-Actor Applications with LLMs",
+        1
+      ],
+      [
+        "AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation",
+        1
+      ]
+    ],
+    "documents": [
+      {
+        "title": "ChatDev: Communicative Agents for Software Development",
+        "sentences": [
+          "ChatDev simulates a virtual software company staffed by specialized agent personas.",
+          "The architecture uses a sequential waterfall model divided into designing, coding, testing, and documenting phases.",
+          "Agents converse in pairs using structured chat turns to eliminate code bugs."
+        ]
+      },
+      {
+        "title": "CrewAI: Framework for Orchestrating Role-Playing Autonomous Agents",
+        "sentences": [
+          "CrewAI organizes agents around collaborative roles, backstories, and sequential or hierarchical tasks.",
+          "It abstracts agent interactions into structured crews that execute assigned processes.",
+          "The system integrates tightly with LangChain tool definitions."
+        ]
+      },
+      {
+        "title": "DSPy: Compiling Declarative Language Model Calls",
+        "sentences": [
+          "DSPy abstracts prompt engineering into declarative modules and optimizers.",
+          "The compiler optimizes prompt instructions and few-shot demonstrations against a metric.",
+          "It treats agent workflows like algorithmic pipelines."
+        ]
+      },
+      {
+        "title": "LlamaIndex Workflows: Event-Driven Agent Orchestration",
+        "sentences": [
+          "LlamaIndex Workflows provides an event-driven framework where components emit and handle typed events.",
+          "Steps execute asynchronously when matching event types are published.",
+          "It eliminates manual graph wiring in favor of decorator-based event handlers."
+        ]
+      },
+      {
+        "title": "AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation",
+        "sentences": [
+          "AutoGen was introduced by Microsoft Research to simplify multi-agent orchestration.",
+          "AutoGen models multi-agent interaction primarily as conversational group chats between conversable agents that exchange natural language messages.",
+          "Control flow can be managed by a group chat manager or dynamic speaker selection."
+        ]
+      },
+      {
+        "title": "MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework",
+        "sentences": [
+          "MetaGPT incorporates Standard Operating Procedures (SOPs) into multi-agent workflows.",
+          "It requires agents to publish structured outputs like PRDs and architecture diagrams to a shared message pool.",
+          "The system prevents hallucination cascades through schema-enforced deliverables."
+        ]
+      },
+      {
+        "title": "LangGraph: Building Stateful Multi-Actor Applications with LLMs",
+        "sentences": [
+          "LangChain introduced LangGraph to overcome the limits of linear sequential chains.",
+          "LangGraph represents multi-agent workflows primarily as a stateful graph of nodes and edges with explicit cycle and state transition support.",
+          "This graph-based design provides precise control over branching, state updates, and human-in-the-loop checkpoints."
+        ]
+      },
+      {
+        "title": "Haystack: The End-to-End Orchestration Framework",
+        "sentences": [
+          "Haystack represents RAG and search pipelines as directed acyclic graphs.",
+          "Components process and route documents, embeddings, and query prompts.",
+          "It focuses heavily on enterprise search and retrieval evaluation."
+        ]
+      },
+      {
+        "title": "Semantic Kernel: Enterprise Integration for Agentic AI",
+        "sentences": [
+          "Semantic Kernel is an open-source SDK from Microsoft that integrates LLMs with conventional programming languages.",
+          "It uses native functions, semantic plugins, and planners to orchestrate tasks.",
+          "Memory stores support vector search and embedding retrieval."
+        ]
+      },
+      {
+        "title": "OpenAI Swarm: Educational Multi-Agent Orchestration",
+        "sentences": [
+          "Swarm is an experimental framework exploring ergonomic multi-agent handoffs.",
+          "Agents transfer control dynamically by returning another agent instance as a tool call result.",
+          "It prioritizes stateless routine patterns over heavy stateful infrastructure."
+        ]
+      }
+    ]
+  }
+]
