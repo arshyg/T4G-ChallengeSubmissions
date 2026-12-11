@@ -32,6 +32,10 @@ env:
   # Its PRs are never merged before this date, even from the Run workflow button.
   CHALLENGE_3_FIRST_MERGE_UTC: '2026-10-25'
   CHALLENGE_4_FIRST_MERGE_UTC: '2026-11-06'
+  # Week 2 / Week 3 agent workflows. Set each to the UTC date after its deadline.
+  # Until then, valid PRs wait (2099 = hold until a TA sets the real date).
+  CHALLENGE_W2_FIRST_MERGE_UTC: '2099-01-01'
+  CHALLENGE_W3_FIRST_MERGE_UTC: '2099-01-01'
   REVIEW_LABEL: needs-review
 
 concurrency:
@@ -90,7 +94,7 @@ jobs:
               skipped=$((skipped + 1)); continue
             fi
 
-            if [[ "$folder" == teams/challenge_1b/* || "$folder" == teams/challenge_3/* || "$folder" == teams/challenge_4/* ]]; then
+            if [[ "$folder" == teams/challenge_1b/* || "$folder" == teams/challenge_3/* || "$folder" == teams/challenge_4/* || "$folder" == teams/challenge_w2/* || "$folder" == teams/challenge_w3/* ]]; then
               sha=$(gh pr view "$pr" --json headRefOid --jq .headRefOid)
               git fetch -q origin "pull/$pr/head:pr-$pr"
               tmp=$(mktemp -d)
@@ -116,6 +120,16 @@ jobs:
 
             if [[ "$folder" == teams/challenge_4/* && "$today" < "$CHALLENGE_4_FIRST_MERGE_UTC" ]]; then
               echo "PR #$pr: valid, waiting for the Challenge 4 deadline ($CHALLENGE_4_FIRST_MERGE_UTC UTC)"
+              skipped=$((skipped + 1)); continue
+            fi
+
+            if [[ "$folder" == teams/challenge_w2/* && "$today" < "$CHALLENGE_W2_FIRST_MERGE_UTC" ]]; then
+              echo "PR #$pr: valid, waiting for the Week 2 deadline ($CHALLENGE_W2_FIRST_MERGE_UTC UTC)"
+              skipped=$((skipped + 1)); continue
+            fi
+
+            if [[ "$folder" == teams/challenge_w3/* && "$today" < "$CHALLENGE_W3_FIRST_MERGE_UTC" ]]; then
+              echo "PR #$pr: valid, waiting for the Week 3 deadline ($CHALLENGE_W3_FIRST_MERGE_UTC UTC)"
               skipped=$((skipped + 1)); continue
             fi
 

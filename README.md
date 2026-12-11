@@ -13,6 +13,7 @@ test_cases/<challenge>/practice*.yaml   # practice cases you can test against
 graders/                                # the exact scoring logic used for real grading
 pipeline/                               # challenge_1b pipeline runner and its provided scripts
 challenge_4/                            # Challenge 4 starter kit: Orca backend, archive, MCP tools
+agent_workflows/                        # Weeks 2 & 3 starter kit: runner, benchmark, practice data, guides
 validate_submission.py                  # checks your team folder the way the grader will
 score_submission.py, run_all.py, ...    # the grading harness
 bin/benchmark.js                        # local practice runner (npm run benchmark)
@@ -68,6 +69,8 @@ a pull request into this repo's `main` branch. Use one PR per challenge:
   and `optimized_skill.md` (plus `diagnosis.md` if you want). Same team name.
 - Challenge 4: `teams/challenge_4/<your-team>/`, containing `mcp_server.py`
   and `skill.md` (plus `reflection.md` if you want). Same team name.
+- Weeks 2 & 3: `teams/challenge_w2/<your-team>/` (`agent.py`) and
+  `teams/challenge_w3/<your-team>/` (`supervisor.py`, `workers.py`), one PR each. Same team name.
 
 Before you open the PR, run the same check the merge uses (no API key needed):
 
@@ -355,4 +358,46 @@ Check your folder before opening the PR (no API key needed):
 
 ```
 python validate_submission.py teams/challenge_4/<your-team>
+```
+
+---
+
+## Weeks 2 & 3: Agent workflows (single-agent vs. multi-agent)
+
+The same multi-hop research task, solved twice: in Week 2 with one agent, in Week 3
+with a supervisor and subagents. Each question comes with 10 documents, two of them
+needed for the answer and the rest distractors. Your agent answers and cites the exact
+sentences it used.
+
+**Read first:** `agent_workflows/week2/README.md` (then `GUIDE.md` in the same folder for the
+full walkthrough), and `agent_workflows/week3/` for Week 3.
+
+**Your folder:** copy the template, as with every challenge.
+
+| Week | Folder | Files |
+|---|---|---|
+| 2 | `teams/challenge_w2/<your-team>/` | `agent.py` (`SingleAgentResearcher`) |
+| 3 | `teams/challenge_w3/<your-team>/` | `supervisor.py` (`SupervisorOrchestrator`) and `workers.py` |
+
+Either folder may also hold `reflection.md`. Import only the standard library,
+`utils.gemini_client`, `utils.retrieval`, and (Week 3) `workers`.
+
+**Practice locally** with your free Gemini key. This runs your agent on the 5 practice
+questions and scores it:
+
+```
+GEMINI_API_KEY=... python3 agent_workflows/run.py teams/challenge_w2/<your-team>
+GEMINI_API_KEY=... python3 agent_workflows/run.py teams/challenge_w3/<your-team> --limit 1
+```
+
+`--limit 1` runs and grades one question, for quick checks. Answers are cached in
+`agent_workflows/.gemini_cache/`, so rerunning unchanged prompts costs nothing.
+
+**Scoring** (out of 100, on hidden questions): answer correctness 35, evidence
+attribution 30, distractor rejection 20, output contract 15. See `agent_workflows/benchmark.py`.
+
+Check your folder before opening the PR (no API key needed):
+
+```
+python validate_submission.py teams/challenge_w2/<your-team>
 ```
